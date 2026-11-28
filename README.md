@@ -3,11 +3,9 @@
 A full-stack web application for managing an online bookstore, with a customer-facing storefront, 
 JWT-secured authentication, and a full admin back office for catalog, inventory, orders, and sales analytics.
 
-[UNANSWERED — tell me: did you write this code yourself, or is it forked/downloaded/templated? 
-If forked: "Originally based on [source]. This version adds production SSL/JWT configuration, 
-Aiven MySQL integration, and a live Render deployment." If original: delete this line entirely.]
-
----
+> This repository's application code was provided as a base project. The work documented here — 
+> production SSL configuration, environment-based secrets management, Aiven MySQL integration, 
+> Flyway migration setup, and Render deployment — was completed independently.
 
 ## 🔗 Live Demo
 
