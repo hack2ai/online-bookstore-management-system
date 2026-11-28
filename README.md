@@ -127,4 +127,4 @@ No license specified.
 **Pankaj Kumar**
 Full Stack Developer • Java • Spring Boot • Cloud Deployment
 
-[GitHub](https://github.com/hack2ai) • [LinkedIn](YOUR_LINKEDIN_URL_HERE)
+[GitHub](https://github.com/hack2ai) • [LinkedIn](https://www.linkedin.com/feed/)
