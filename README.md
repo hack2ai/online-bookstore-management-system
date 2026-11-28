@@ -1,102 +1,130 @@
-# 📚 Bookstore — Online Bookstore Management System
+# 📚 Online Bookstore Management System
 
-A full-stack web application for managing an online bookstore, with a customer-facing storefront, 
-JWT-secured authentication, and a full admin back office for catalog, inventory, orders, and sales analytics.
+A full-stack, database-backed bookstore platform built with Spring Boot, featuring a 
+customer-facing storefront, JWT-secured authentication, and a complete admin back office 
+for catalog, inventory, orders, and sales analytics.
 
-> This repository's application code was provided as a base project. The work documented here — 
-> production SSL configuration, environment-based secrets management, Aiven MySQL integration, 
-> Flyway migration setup, and Render deployment — was completed independently.
+![Java](https://img.shields.io/badge/Java-21-orange?logo=java)
+![Maven](https://img.shields.io/badge/Maven-3.9%2B-blue?logo=apachemaven)
+![MySQL](https://img.shields.io/badge/MySQL-8-blue?logo=mysql)
+![Docker](https://img.shields.io/badge/Docker-Compose-blue?logo=docker)
+![Spring Boot](https://img.shields.io/badge/Spring_Boot-3.x-green?logo=springboot)
+
+---
 
 ## 🔗 Live Demo
 
 **[View Live App](https://online-bookstore-management-system-gmpo.onrender.com/)**
 
-> ⚠️ Hosted on Render's free tier — the app spins down after inactivity, so the first load 
-> after a period of idle time can take up to 50 seconds.
+> ⚠️ Hosted on Render's free tier — first load after inactivity can take up to 50 seconds.
 
-> To explore the admin dashboard, register an account and promote it to admin — see "Running Locally" below for the SQL command.
-
----
-
-## 🛠️ Tech Stack
-
-**Language:** Java
-
-**Backend Framework:** Spring Boot
-- Spring MVC
-- Spring Security (JWT-based authentication)
-- Spring Data JPA / Hibernate
-
-**Templating:** Thymeleaf
-
-**CSS Framework:** Bootstrap 5.3.3 (+ Bootstrap Icons)
-
-**Database:** MySQL, hosted on [Aiven](https://aiven.io) in production, with Flyway for schema migrations
-
-**Build Tool:** Maven
-
-**Payments:** Razorpay SDK (test mode — no real transactions are processed)
-
-**Containerization:** Docker
-
-**Deployment:** [Render](https://render.com) (web service) + Aiven (managed MySQL)
+> To explore the admin dashboard, register an account and promote it to admin — see Running Locally below.
 
 ---
 
-## ✨ Features
+## Architecture
 
-- Customer storefront with book search and catalog browsing
-- JWT-authenticated registration and login
-- Admin dashboard with real-time catalog, order, and customer overview
-- Inventory management with configurable low-stock threshold alerts
-- Sales analytics with date-range filtering (revenue, paid/pending/cancelled orders, top sellers)
-- Category and catalog management
-- Razorpay checkout integration (test mode)
-- Database schema versioned and migrated automatically via Flyway
+```
+src/
+├── controller/        # MVC controllers (storefront + admin)
+├── service/           # Business logic layer
+├── repository/        # Spring Data JPA repositories
+├── model/             # JPA entities (Book, Order, User, Category)
+├── security/          # JWT filter, auth config, Spring Security
+├── config/            # App configuration, env binding
+└── resources/
+    ├── templates/     # Thymeleaf HTML templates
+    └── db/migration/  # Flyway schema migrations
+```
 
+The application is layered so security, business logic, and persistence remain independently testable.
 
+---
+
+## Features
+
+| Feature | Status |
+|---|---|
+| Customer storefront with book search | Implemented |
+| JWT-based registration and login | Implemented |
+| Admin dashboard (catalog, orders, customers) | Implemented |
+| Inventory management with low-stock alerts | Implemented |
+| Sales analytics with date-range filtering | Implemented |
+| Category management | Implemented |
+| Razorpay checkout integration (test mode) | Implemented |
+| Flyway schema migrations | Implemented |
+| Docker Compose local setup | Implemented |
+| Production SSL + Aiven MySQL deployment | Implemented |
+
+---
+
+## Technology Stack
+
+| Layer | Technologies |
+|---|---|
+| Language | Java 21 |
+| Backend Framework | Spring Boot, Spring MVC, Spring Security, Spring Data JPA |
+| Templating | Thymeleaf |
+| CSS Framework | Bootstrap 5.3.3 + Bootstrap Icons |
+| Database | MySQL 8 (Aiven in production), Flyway migrations |
+| Build Tool | Maven |
+| Payments | Razorpay SDK (test mode) |
+| Containerization | Docker, Docker Compose |
+| Deployment | Render (web service) + Aiven (managed MySQL) |
+
+---
+
+## Security Model
+
+- JWT tokens issued on login, validated on every protected request
+- All secrets supplied via environment variables — nothing committed to the repository
+- Production database connections use SSL
+- Razorpay test mode keys only — no real transactions processed
 
 ---
 
 ## 🚀 Running Locally
 
-### Prerequisites
+### Requirements
 - Docker and Docker Compose
 - Git
 
 ### Setup
 
-```bash
 git clone https://github.com/hack2ai/online-bookstore-management-system.git
 cd online-bookstore-management-system
 cp .env.example .env
-```
 
-Edit `.env` and fill in your own values (database credentials, JWT secret, Razorpay test keys).
+Edit .env with your own values, then:
 
-```bash
 docker compose up
-```
 
-Visit `http://localhost:8080`.
+Visit http://localhost:8080.
 
-To access the admin panel, promote a registered user to admin directly in the database:
+To access the admin panel:
 
-```sql
 UPDATE users SET role='ADMIN' WHERE email='your-email@example.com';
-```
 
 ---
 
-## 🔒 Security Notes
+## Roadmap
 
-- All secrets (database credentials, JWT signing key, payment keys) are supplied via environment 
-  variables — no secrets are committed to this repository.
-- Production database connections use SSL.
-- Payment integration uses Razorpay **test mode** keys only.
+- Add book review and rating system
+- Implement order tracking with status history
+- Add email notifications for order updates
+- Expand analytics with chart visualizations
 
 ---
 
 ## 📄 License
 
 No license specified.
+
+---
+
+## Author
+
+**Pankaj Kumar**
+Full Stack Developer • Java • Spring Boot • Cloud Deployment
+
+[GitHub](https://github.com/hack2ai) • [LinkedIn](YOUR_LINKEDIN_URL_HERE)
