@@ -54,24 +54,7 @@ JWT-secured authentication, and a full admin back office for catalog, inventory,
 - Razorpay checkout integration (test mode)
 - Database schema versioned and migrated automatically via Flyway
 
----
 
-## 📸 Screenshots
-
-### Storefront
-![Homepage](docs/screenshots/homepage.png)
-
-### Admin Dashboard
-![Admin Dashboard](docs/screenshots/admin-dashboard.png)
-
-### Analytics
-![Analytics](docs/screenshots/analytics.png)
-
-### Inventory Management
-![Inventory](docs/screenshots/inventory.png)
-
-### Category Management
-![Categories](docs/screenshots/categories.png)
 
 ---
 
