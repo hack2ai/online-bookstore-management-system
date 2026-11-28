@@ -3,10 +3,9 @@
 A full-stack web application for managing an online bookstore, with a customer-facing storefront, 
 JWT-secured authentication, and a full admin back office for catalog, inventory, orders, and sales analytics.
 
-[FILL IN: If this project is forked/based on someone else's work, state that here, e.g.
-"Originally based on [original author/repo link]. This version adds production SSL/JWT 
-configuration, Aiven MySQL integration, and a live Render deployment." 
-If you wrote this yourself from scratch, replace this bracket with nothing / remove the line.]
+[UNANSWERED — tell me: did you write this code yourself, or is it forked/downloaded/templated? 
+If forked: "Originally based on [source]. This version adds production SSL/JWT configuration, 
+Aiven MySQL integration, and a live Render deployment." If original: delete this line entirely.]
 
 ---
 
@@ -17,11 +16,7 @@ If you wrote this yourself from scratch, replace this bracket with nothing / rem
 > ⚠️ Hosted on Render's free tier — the app spins down after inactivity, so the first load 
 > after a period of idle time can take up to 50 seconds.
 
-**Demo admin login:**
-- Email: `[FILL IN — you have not confirmed a working admin account on the live URL yet]`
-- Password: `[FILL IN]`
-
-*(This is a demo account on a test database — do not reuse this password anywhere else.)*
+> To explore the admin dashboard, register an account and promote it to admin — see "Running Locally" below for the SQL command.
 
 ---
 
@@ -36,8 +31,7 @@ If you wrote this yourself from scratch, replace this bracket with nothing / rem
 
 **Templating:** Thymeleaf
 
-[FILL IN: run `Get-ChildItem -Recurse -Include *.html | Select-Object -First 1 | Get-Content | Select-String "bootstrap|tailwind|css"` 
-and add the result here, e.g. "**CSS Framework:** Bootstrap 5" — you have not confirmed this yet.]
+**CSS Framework:** Bootstrap 5.3.3 (+ Bootstrap Icons)
 
 **Database:** MySQL, hosted on [Aiven](https://aiven.io) in production, with Flyway for schema migrations
 
@@ -124,5 +118,4 @@ UPDATE users SET role='ADMIN' WHERE email='your-email@example.com';
 
 ## 📄 License
 
-[FILL IN — check the repo root for a LICENSE file; if none exists, state "No license specified" 
-or add one]
+No license specified.
